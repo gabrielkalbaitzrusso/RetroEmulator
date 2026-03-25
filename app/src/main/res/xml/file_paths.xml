@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Diretório de ROMs -->
+    <files-path
+        name="roms"
+        path="roms/" />
+    
+    <!-- Save States -->
+    <files-path
+        name="saves"
+        path="saves/" />
+    
+    <!-- Cache -->
+    <cache-path
+        name="cache"
+        path="/" />
+    
+    <!-- External Storage (para Android < 13) -->
+    <external-files-path
+        name="external_roms"
+        path="Download/" />
+</paths>

@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:keepScreenOn="true"
+    tools:context=".ui.player.EmulatorActivity">
+
+    <!-- Game Surface (renderização do emulador) -->
+    <SurfaceView
+        android:id="@+id/surfaceGame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <!-- Toolbar (overlay) -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background"
+        android:alpha="0.8"
+        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:titleTextColor="@color/on_surface" />
+
+    <!-- On-Screen Controls Overlay -->
+    <RelativeLayout
+        android:id="@+id/layoutControls"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- D-Pad (Left side) -->
+        <RelativeLayout
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="24dp">
+
+            <!-- Up -->
+            <ImageButton
+                android:id="@+id/buttonUp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/bg_button_control"
+                android:src="@drawable/ic_arrow_up"
+                android:contentDescription="Up" />
+
+            <!-- Down -->
+            <ImageButton
+                android:id="@+id/buttonDown"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentBottom="true"
+                android:background="@drawable/bg_button_control"
+                android:src="@drawable/ic_arrow_down"
+                android:contentDescription="Down" />
+
+            <!-- Left -->
+            <ImageButton
+                android:id="@+id/buttonLeft"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_button_control"
+                android:src="@drawable/ic_arrow_left"
+                android:contentDescription="Left" />
+
+            <!-- Right -->
+            <ImageButton
+                android:id="@+id/buttonRight"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_button_control"
+                android:src="@drawable/ic_arrow_right"
+                android:contentDescription="Right" />
+
+        </RelativeLayout>
+
+        <!-- Action Buttons (Right side) -->
+        <RelativeLayout
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="24dp">
+
+            <!-- A Button -->
+            <ImageButton
+                android:id="@+id/buttonA"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_button_action"
+                android:src="@drawable/ic_button_a"
+                android:contentDescription="A" />
+
+            <!-- B Button -->
+            <ImageButton
+                android:id="@+id/buttonB"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_button_action"
+                android:src="@drawable/ic_button_b"
+                android:contentDescription="B" />
+
+            <!-- X Button -->
+            <ImageButton
+                android:id="@+id/buttonX"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentTop="true"
+                android:background="@drawable/bg_button_action_small"
+                android:src="@drawable/ic_button_x"
+                android:contentDescription="X" />
+
+            <!-- Y Button -->
+            <ImageButton
+                android:id="@+id/buttonY"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_centerHorizontal="true"
+                android:layout_alignParentBottom="true"
+                android:background="@drawable/bg_button_action_small"
+                android:src="@drawable/ic_button_y"
+                android:contentDescription="Y" />
+
+        </RelativeLayout>
+
+        <!-- Shoulder Buttons (Top) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="80dp"
+            android:layout_marginEnd="24dp"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/buttonL"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_shoulder_button"
+                android:text="L"
+                android:contentDescription="L" />
+
+            <ImageButton
+                android:id="@+id/buttonR"
+                android:layout_width="80dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_shoulder_button"
+                android:text="R"
+                android:contentDescription="R" />
+
+        </LinearLayout>
+
+        <!-- Start/Select (Bottom center) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="40dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/buttonSelect"
+                android:layout_width="80dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="24dp"
+                android:text="Select"
+                android:textSize="12sp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            <Button
+                android:id="@+id/buttonStart"
+                android:layout_width="80dp"
+                android:layout_height="36dp"
+                android:text="Start"
+                android:textSize="12sp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- Menu Overlay (controls) -->
+    <LinearLayout
+        android:id="@+id/layoutMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="80dp"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <ToggleButton
+            android:id="@+id/buttonFastForward"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textOff="FF"
+            android:textOn="FF"
+            android:textSize="10sp" />
+
+        <ImageButton
+            android:id="@+id/buttonSaveState"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_button_control"
+            android:src="@android:drawable/ic_menu_save"
+            android:contentDescription="@string/save_state" />
+
+        <ImageButton
+            android:id="@+id/buttonLoadState"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_button_control"
+            android:src="@android:drawable/ic_menu_recent_history"
+            android:contentDescription="@string/load_state" />
+
+        <ImageButton
+            android:id="@+id/buttonReset"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_button_control"
+            android:src="@android:drawable/ic_menu_rotate"
+            android:contentDescription="@string/reset" />
+
+    </LinearLayout>
+
+</FrameLayout>

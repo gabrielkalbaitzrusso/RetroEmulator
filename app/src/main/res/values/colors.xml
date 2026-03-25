@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary">#6200EE</color>
+    <color name="primary_dark">#3700B3</color>
+    <color name="primary_variant">#3700B3</color>
+    <color name="secondary">#03DAC6</color>
+    <color name="secondary_variant">#018786</color>
+
+    <!-- Background Colors -->
+    <color name="background">#121212</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="surface_variant">#2D2D2D</color>
+
+    <!-- Text Colors -->
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_secondary">#000000</color>
+    <color name="on_background">#FFFFFF</color>
+    <color name="on_surface">#FFFFFF</color>
+    <color name="on_surface_medium">#B3FFFFFF</color>
+    <color name="on_surface_disabled">#66FFFFFF</color>
+
+    <!-- Console Specific Colors -->
+    <color name="snes_primary">#7B68EE</color>
+    <color name="snes_dark">#483D8B</color>
+    <color name="gba_primary">#4CAF50</color>
+    <color name="gba_dark">#2E7D32</color>
+
+    <!-- Status Colors -->
+    <color name="success">#4CAF50</color>
+    <color name="error">#F44336</color>
+    <color name="warning">#FF9800</color>
+    <color name="info">#2196F3</color>
+
+    <!-- Achievement Colors -->
+    <color name="achievement_locked">#424242</color>
+    <color name="achievement_unlocked">#FFD700</color>
+    <color name="achievement_rare">#9C27B0</color>
+
+    <!-- UI Element Colors -->
+    <color name="divider">#424242</color>
+    <color name="ripple">#33FFFFFF</color>
+    <color name="card_background">#2D2D2D</color>
+    <color name="progress_background">#424242</color>
+    <color name="progress_foreground">#03DAC6</color>
+</resources>
